@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Một chiếc scrapbook nhỏ mừng năm mới 2027 dành cho Nguyễn Hồng Như.">
+  <meta name="theme-color" content="#F7F4EE">
+  <title>Scrapbook 2027 — Gửi Nguyễn Hồng Như</title>
+
+  <!-- Google Fonts hỗ trợ đầy đủ dấu tiếng Việt (subset=vietnamese) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Dancing+Script:wght@500;600;700&family=Nunito:wght@400;500;600;700&family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
+
+  <!-- Đường dẫn tương đối bắt buộc -->
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Lớp Canvas hiệu ứng toàn màn hình (hoa nở, tim bay & pháo hoa 2027) -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- File nhạc nền: First of the year - Cuco (./assets/bgm.mp3) -->
+  <audio id="bgm-audio" src="./assets/bgm.mp3" preload="none" loop playsinline></audio>
+
+  <!-- Thanh điều khiển tối giản nổi góc trên -->
+  <header class="top-bar" aria-label="Điều khiển nhanh">
+    <div class="year-pill" aria-hidden="true">
+      <span class="year-dot"></span>
+      <span>2027</span>
+    </div>
+
+    <div class="audio-control">
+      <button
+        id="audio-toggle"
+        class="audio-btn"
+        type="button"
+        aria-pressed="false"
+        aria-label="Bật hoặc tắt nhạc nền"
+      >
+        <svg class="audio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+        <span id="audio-label">Bật nhạc</span>
+      </button>
+      <span id="audio-status" class="audio-status" role="status" aria-live="polite"></span>
+    </div>
+  </header>
+
+  <!-- Sân khấu chính (6 cảnh: Trang 1 -> 2 -> 3 -> 4 -> Ô 01 / Ô 02) -->
+  <main id="app" class="scrapbook-stage">
+
+    <!-- =========================================================
+         SCENE 1 — KHE THƯ & LỜI CHÀO
+         ========================================================= -->
+    <section id="scene-1" class="scene is-active" data-scene="1" aria-label="Cảnh 1: Khe thư và lời chào">
+      <div class="scene-inner scene-1-layout">
+        <p class="eyebrow">Gửi từ một ngày cuối năm 2026</p>
+        <h1 class="script-title title-lg">Xin chào Nguyễn Hồng Như...</h1>
+        <p class="subtitle">Có một chiếc thư nhỏ đang chờ cậu mở cho năm mới 2027 nè.</p>
+
+        <!-- Sticker mèo đen trắng giơ chân (Ảnh 1) -->
+        <div class="cat-wave-wrap" aria-hidden="true">
+          <img
+            src="./assets/sticker-cat-wave.png"
+            alt="Sticker mèo đen trắng vẫy tay"
+            class="sticker-cat-wave"
+            onerror="this.parentElement.style.display='none'"
+          >
+        </div>
+
+        <!-- Khe kim loại ngang -->
+        <div class="mail-slot-wrap" aria-hidden="true">
+          <div class="mail-slot-plate">
+            <div class="mail-slot-opening">
+              <div class="mail-slot-peek"></div>
+            </div>
+            <span class="screw screw-left"></span>
+            <span class="screw screw-right"></span>
+          </div>
+          <div class="slot-stamp">2027</div>
+        </div>
+
+        <button class="btn btn-primary" type="button" data-goto="2">
+          cậu chạm vào đây để mở thư nhé
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 2 — PHONG BÌ TRƯỢT RA (GIỮ NGUYÊN)
+         ========================================================= -->
+    <section id="scene-2" class="scene" data-scene="2" aria-label="Cảnh 2: Phong bì trượt ra" hidden>
+      <div class="scene-inner scene-2-layout">
+        <p class="eyebrow">Ấm áp một chút cho năm mới</p>
+        <h2 class="script-title title-md">Một phong bì nhỏ vừa ghé tới</h2>
+
+        <div class="slot-reveal-stage">
+          <!-- Khe thư trên -->
+          <div class="mail-slot-plate mail-slot-top" aria-hidden="true">
+            <div class="mail-slot-opening"></div>
+            <span class="screw screw-left"></span>
+            <span class="screw screw-right"></span>
+          </div>
+
+          <!-- Phong bì trượt xuống / nhô lên từ khe -->
+          <div class="sliding-envelope-wrap">
+            <!-- Sticker trang trí -->
+            <svg class="sticker sticker-star" viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M20 3l4.2 10.6L35 15l-8.4 7.2L29.2 33 20 27.1 10.8 33l2.6-10.8L5 15l10.8-1.4z" fill="#F0DFB0" stroke="#C5AD74" stroke-width="1.4" stroke-linejoin="round"/>
+            </svg>
+            <svg class="sticker sticker-flower" viewBox="0 0 48 48" aria-hidden="true">
+              <g transform="translate(24 24)">
+                <circle cx="0" cy="-10" r="7" fill="#E8C9C3"/>
+                <circle cx="9.5" cy="-3" r="7" fill="#DCE8EE"/>
+                <circle cx="6" cy="8.5" r="7" fill="#F0DFB0"/>
+                <circle cx="-6" cy="8.5" r="7" fill="#E8C9C3"/>
+                <circle cx="-9.5" cy="-3" r="7" fill="#DCE8EE"/>
+                <circle cx="0" cy="0" r="5" fill="#F7F4EE" stroke="#A98667" stroke-width="1.4"/>
+              </g>
+            </svg>
+            <svg class="sticker sticker-button" viewBox="0 0 42 42" aria-hidden="true">
+              <circle cx="21" cy="21" r="16" fill="#AFC8D4" stroke="#89A6B4" stroke-width="2"/>
+              <circle cx="21" cy="21" r="11.5" fill="none" stroke="#F7F4EE" stroke-width="1.2" stroke-dasharray="2 2"/>
+              <circle cx="17" cy="17" r="1.8" fill="#5A4638"/>
+              <circle cx="25" cy="17" r="1.8" fill="#5A4638"/>
+              <circle cx="17" cy="25" r="1.8" fill="#5A4638"/>
+              <circle cx="25" cy="25" r="1.8" fill="#5A4638"/>
+            </svg>
+
+            <div class="envelope-card envelope-slide-in">
+              <div class="env-flap-top"></div>
+              <div class="env-body">
+                <div class="env-address">
+                  <span class="env-to-label">Gửi:</span>
+                  <span class="env-to-name script-inline">Nguyễn Hồng Như</span>
+                </div>
+                <div class="wax-seal" aria-hidden="true">
+                  <span>27</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" type="button" data-goto="3">
+          Bấm vô đây nè
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 3 — SẴN SÀNG MỞ
+         ========================================================= -->
+    <section id="scene-3" class="scene" data-scene="3" aria-label="Cảnh 3: Sẵn sàng mở thư" hidden>
+      <div class="scene-inner scene-3-layout">
+        <p class="eyebrow">Chạm nhẹ để mở niêm phong</p>
+        <h2 class="script-title title-md">Thư đã sẵn sàng rồi nè</h2>
+
+        <div class="ready-envelope-stage">
+          <div class="paper-tape tape-left" aria-hidden="true"></div>
+          <div class="paper-tape tape-right" aria-hidden="true"></div>
+
+          <button class="envelope-card envelope-breathing" type="button" data-goto="4" data-firework="soft" aria-label="Chạm vào phong bì để mở thư">
+            <div class="env-flap-top"></div>
+            <div class="env-body">
+              <div class="env-corner-stamp" aria-hidden="true">
+                <span>★</span>
+                <small>2027</small>
+              </div>
+              <div class="env-address env-address-center">
+                <span class="env-to-name script-inline">Hồng Như</span>
+              </div>
+              <div class="wax-seal wax-seal-lg" aria-hidden="true">
+                <span>27</span>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <p class="hint-text">Bên trong có 2 góc nhỏ dễ thương dành cho năm mới.</p>
+        <div class="btn-row">
+          <button class="btn btn-ghost" type="button" data-goto="2">Quay lại</button>
+          <button class="btn btn-primary script-btn" type="button" data-goto="4" data-firework="soft">Mở thư ra đii</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 4 — PHONG BÌ MỞ NẮP & 2 GÓC TƯƠNG TÁC (Ô 01 & Ô 02)
+         ========================================================= -->
+    <section id="scene-4" class="scene" data-scene="4" aria-label="Cảnh 4: Phong bì mở nắp và hai góc tương tác" hidden>
+      <div class="scene-inner scene-4-layout">
+        <div class="map-header">
+          <p class="eyebrow">Bản đồ nhỏ của năm mới</p>
+          <h2 class="script-title title-md">Góc nhỏ dễ thương cho 2027</h2>
+          <p class="subtitle subtitle-compact">
+            Chạm vào một trong hai ô nhỏ bên dưới để đọc lá thư và nghe giai điệu đầu năm nhé.
+          </p>
+        </div>
+
+        <div class="open-envelope-map">
+          <!-- Vòng tròn pastel trang trí phía sau -->
+          <div class="pastel-orbit orbit-blue" aria-hidden="true"></div>
+          <div class="pastel-orbit orbit-cream" aria-hidden="true"></div>
+
+          <!-- Phong bì mở nắp nâu đậm -->
+          <div class="open-env-shell" aria-hidden="true">
+            <div class="open-env-flap"></div>
+            <div class="open-env-lining"></div>
+            <div class="open-env-front"></div>
+          </div>
+
+          <!-- Polaroid trung tâm -->
+          <figure class="polaroid map-polaroid">
+            <div class="polaroid-tape" aria-hidden="true"></div>
+            <div class="polaroid-media">
+              <svg viewBox="0 0 240 190" role="img" aria-label="Minh họa ngày nắng nhẹ năm mới 2027">
+                <rect width="240" height="190" fill="#EAE2D6"/>
+                <circle cx="182" cy="48" r="24" fill="#F0DFB0"/>
+                <path d="M0 138 Q60 112 125 130 T240 120 V190 H0 Z" fill="#C7D6DC"/>
+                <path d="M0 156 Q72 138 145 152 T240 144 V190 H0 Z" fill="#AFC8D4"/>
+                <!-- Hai ly đồ uống tối giản -->
+                <rect x="86" y="96" width="24" height="34" rx="4" fill="#F7F4EE" stroke="#5A4638" stroke-width="2"/>
+                <path d="M98 96 L104 78" stroke="#C47B6A" stroke-width="2" stroke-linecap="round"/>
+                <rect x="128" y="102" width="22" height="28" rx="4" fill="#F7F4EE" stroke="#5A4638" stroke-width="2"/>
+                <path d="M139 102 L134 84" stroke="#5A4638" stroke-width="2" stroke-linecap="round"/>
+                <path d="M74 130 H164" stroke="#5A4638" stroke-width="2" stroke-linecap="round"/>
+                <!-- Chi tiết hoa nắng nhỏ -->
+                <circle cx="48" cy="56" r="5" fill="#E8C9C3"/>
+                <circle cx="62" cy="48" r="3.5" fill="#F0DFB0"/>
+                <circle cx="192" cy="100" r="4" fill="#F7F4EE"/>
+              </svg>
+            </div>
+            <figcaption class="polaroid-caption">Một năm mới thật dịu dàng</figcaption>
+          </figure>
+
+          <!-- Mũi tên cong chỉ dẫn tới 2 điểm chạm (Ô 01 & Ô 02) -->
+          <svg class="map-arrows" viewBox="0 0 700 380" fill="none" aria-hidden="true">
+            <path d="M235 160 C175 128, 150 100, 134 84" stroke="#5A4638" stroke-width="1.6" stroke-dasharray="5 5" stroke-linecap="round"/>
+            <path d="M132 95 L132 82 L145 84" stroke="#5A4638" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <path d="M465 160 C525 128, 550 100, 566 84" stroke="#5A4638" stroke-width="1.6" stroke-dasharray="5 5" stroke-linecap="round"/>
+            <path d="M555 84 L568 82 L568 95" stroke="#5A4638" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+
+          <!-- Chỉ giữ lại 2 điểm chạm tương tác: Ô 01 & Ô 02 -->
+          <div class="map-nodes">
+            <button class="map-node node-tl" type="button" data-goto="5" data-celebrate="letter">
+              <span class="node-badge">01</span>
+              <span class="node-title">Lá thư 2027</span>
+              <span class="node-desc">Vài lời chúc nhỏ</span>
+            </button>
+
+            <button class="map-node node-tr" type="button" data-goto="6">
+              <span class="node-badge">02</span>
+              <span class="node-title">Trình phát nhạc</span>
+              <span class="node-desc">First of the year - Cuco</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-ghost" type="button" data-goto="3">Quay lại</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 5 — Ô 01: TRANG LÁ THƯ 2027
+         ========================================================= -->
+    <section id="scene-5" class="scene" data-scene="5" aria-label="Cảnh 5: Lá thư năm mới 2027" hidden>
+      <div class="scene-inner scene-5-layout">
+        <div class="letter-spread">
+          <!-- Bên trái: phong bì & sticker chuyển động (Ảnh 2 & Ảnh 3) -->
+          <aside class="letter-left">
+            <div class="ribbon-envelope" aria-hidden="true">
+              <div class="ribbon-h"></div>
+              <div class="ribbon-v"></div>
+              <div class="ribbon-bow">
+                <span class="bow-loop bow-l"></span>
+                <span class="bow-loop bow-r"></span>
+                <span class="bow-knot"></span>
+              </div>
+              <div class="ribbon-tag">Happy 2027</div>
+            </div>
+
+            <div class="letter-stickers-row" aria-hidden="true">
+              <div class="letter-sticker-frame sticker-dog-wrap">
+                <img
+                  src="./assets/sticker-dog-letter.png"
+                  alt="Sticker chú chó vàng cầm phong bì"
+                  class="sticker-dog-letter"
+                  onerror="this.parentElement.style.display='none'"
+                >
+              </div>
+              <div class="letter-sticker-frame sticker-thumbsup-wrap">
+                <img
+                  src="./assets/sticker-cat-thumbsup.jpg"
+                  alt="Sticker mèo trắng giơ ngón cái"
+                  class="sticker-cat-thumbsup"
+                  onerror="this.parentElement.style.display='none'"
+                >
+              </div>
+            </div>
+          </aside>
+
+          <!-- Bên phải: thiệp xanh pastel với đúng nội dung lá thư -->
+          <article class="letter-card">
+            <div class="letter-card-head">
+              <span class="letter-date">Cuối 2026 — Chào 2027</span>
+              <span class="letter-stamp">★ 2027</span>
+            </div>
+
+            <h2 class="script-title letter-greeting">Helo Như nhaaa</h2>
+
+            <div class="letter-body">
+              <p>
+                Nhớ từ hồi mới quen nhau từ đầu tháng 7 mà giờ cũng qua nắm mới rồi thời gian trôi nhanh quáaaaaaaaaaaaa :&lt;
+              </p>
+              <p>
+                Bước sang năm mới 2027 và tuổi mới, mong Hồng Như luôn học, ngủ đủ giấc, cười nhiều hơn và làm gì cũng suôn sẻ , gặp được nhiều niềm vui hơn nhaaaaaaaaaaaaaaaaaaaaaaaaaaa :&gt;&gt;
+              </p>
+              <p>
+                Hy vọng 2027 tới sẽ mang tới cho bạn thật nhiều những ngày nắng đẹp dịu dàng và rạng rỡ nhé
+              </p>
+            </div>
+
+            <div class="letter-signature">
+              <span class="script-inline signature-name">HÁP BI NIU DIAAAAAAAA</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-ghost" type="button" data-goto="4">Quay lại</button>
+          <button class="btn btn-primary" type="button" data-goto="6">Nghe nhạc nè</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 6 — Ô 02: TRÌNH PHÁT NHẠC (FIRST OF THE YEAR - CUCO)
+         ========================================================= -->
+    <section id="scene-6" class="scene" data-scene="6" aria-label="Cảnh 6: Trình phát nhạc First of the year" hidden>
+      <div class="scene-inner scene-6-layout">
+        <div class="vinyl-spread">
+          <!-- Bên trái: Ảnh bìa album (Ảnh 4) -->
+          <div class="album-cover-card">
+            <div class="album-cover-frame">
+              <img
+                src="./assets/cover-first-of-the-year.jpg"
+                alt="Bìa nhạc First of the year - Cuco"
+                class="album-cover-img"
+                onerror="this.style.opacity='0'"
+              >
+            </div>
+            <p class="album-title">First of the year</p>
+            <p class="album-artist">Cuco</p>
+          </div>
+
+          <!-- Đĩa than bên phải -->
+          <div class="vinyl-player-area">
+            <!-- Chữ uốn cong phía trên -->
+            <svg class="curved-heading" viewBox="0 0 360 88" aria-hidden="true">
+              <defs>
+                <path id="vinyl-arc" d="M 30 78 Q 180 6 330 78"></path>
+              </defs>
+              <text class="curved-heading-text" text-anchor="middle">
+                <textPath href="#vinyl-arc" startOffset="50%">
+                  Giai điệu năm mới 2027
+                </textPath>
+              </text>
+            </svg>
+
+            <div class="turntable" id="turntable">
+              <div class="vinyl-platter">
+                <div class="vinyl-disc" id="vinyl-disc" role="img" aria-label="Đĩa than đang dừng">
+                  <div class="vinyl-grooves"></div>
+                  <div class="vinyl-sheen"></div>
+                  <div class="vinyl-label">
+                    <span class="vinyl-label-name">First of the year</span>
+                    <span class="vinyl-label-artist">- Cuco</span>
+                    <span class="vinyl-hole"></span>
+                  </div>
+                </div>
+              </div>
+              <!-- Cần kim chuyển góc khi phát -->
+              <div class="tonearm" id="tonearm" aria-hidden="true">
+                <div class="tonearm-base"></div>
+                <div class="tonearm-arm"></div>
+                <div class="tonearm-head"></div>
+              </div>
+            </div>
+
+            <div class="player-controls">
+              <button id="vinyl-play-btn" class="btn btn-primary" type="button" aria-pressed="false">
+                Phát nhạc nền
+              </button>
+              <p id="vinyl-status" class="hint-text" role="status" aria-live="polite">
+                Đang sẵn sàng phát <strong>First of the year - Cuco</strong> (<code>./assets/bgm.mp3</code>).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-ghost" type="button" data-goto="4">Quay lại</button>
+          <button class="btn btn-primary" type="button" data-goto="5" data-celebrate="letter">Đọc lá thư nè</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Đường dẫn tương đối bắt buộc -->
+  <script src="./script.js" defer></script>
+</body>
+</html>
